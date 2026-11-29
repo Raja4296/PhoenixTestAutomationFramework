@@ -48,7 +48,7 @@ public class ConfigManager {
 		}
 	}
 
-	public static String getProperty(String key) throws IOException {
+	public static String getProperty(String key) {
 		return prop.getProperty(key);
 	}
 }
