@@ -29,7 +29,7 @@ jobs:
         distribution: 'temurin'
         cache: maven
     - name: Executing Test Automation Framework
-      run: mvn clean test -DsuiteXmlFile=testng.xml -Denv="{{ github.event.inputs.env }}"
+      run: mvn clean test -DsuiteXmlFile=testng.xml -Denv="${{ github.event.inputs.env }}"
 
     - name: Upload a Build Artifact
       if: always()
