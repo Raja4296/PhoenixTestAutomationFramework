@@ -15,6 +15,12 @@ on:
         options: [qa,uat,dev]
         default: qa
         required: true
+      suiteXmlFile:
+        description: "TestNG xml file"
+        type: choice
+        options: [testng.xml,smoke.xml,regression.xml]
+        default: testng.xml
+        required: true
 jobs:
   test:
 
@@ -29,7 +35,7 @@ jobs:
         distribution: 'temurin'
         cache: maven
     - name: Executing Test Automation Framework
-      run: mvn clean test -DsuiteXmlFile=testng.xml -Denv="${{ github.event.inputs.env }}"
+      run: mvn clean test -DsuiteXmlFile="${{ github.event.inputs.suiteXmlFile }}" -Denv="${{ github.event.inputs.env }}"
 
     - name: Upload a Build Artifact
       if: always()
