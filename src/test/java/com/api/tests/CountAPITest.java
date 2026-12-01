@@ -1,36 +1,38 @@
 package com.api.tests;
 
-import static org.hamcrest.Matchers.*;
+import static com.api.constant.Role.FD;
+import static com.api.utils.AuthTokenProvider.getToken;
+import static com.api.utils.ConfigManager.getProperty;
+import static io.restassured.RestAssured.given;
+import static io.restassured.http.ContentType.JSON;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.everyItem;
+import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+import static org.hamcrest.Matchers.lessThan;
+import static org.hamcrest.Matchers.notNullValue;
 
 import org.testng.annotations.Test;
-import static com.api.constant.Role.*;
-import static com.api.utils.AuthTokenProvider.*;
-import static com.api.utils.ConfigManager.*;
-import static io.restassured.http.ContentType.*;
+
+import com.api.constant.Role;
+import com.api.utils.SpecUtil;
+
 import io.restassured.http.Header;
-import static io.restassured.module.jsv.JsonSchemaValidator.*;
-import static io.restassured.RestAssured.*;
-import java.io.IOException;
 
 public class CountAPITest {
-	
-	Header authToken = new Header("Authorization",getToken(FD));
 
 	@Test
 	public void verifyCountAPIResponse(){
 		
 		given()
-		.baseUri(getProperty("BASE_URI"))
-		.header(authToken)
-		.log().uri()
-		.log().method()
-		.log().headers()
-		.when().get("dashboard/count")
+		.spec(SpecUtil.requestSpecWithAuth(Role.FD))
+		.when()
+		.get("dashboard/count")
 		.then()
 		.log().all().and()
-		.statusCode(200)
+		.spec(SpecUtil.responseSpec_OK())
 		.body("message", equalTo("Success"))
-		.time(lessThan(1000L))
 		.body("data", notNullValue())
 		.body("data.size()", equalTo(3))
 		.body("data.count", everyItem(greaterThanOrEqualTo(0)))
@@ -42,15 +44,9 @@ public class CountAPITest {
 	@Test
 	public void countAPITest_missingAuthToken() {
 		given()
-		.baseUri(getProperty("BASE_URI"))
-		.contentType(JSON)
-		.accept(JSON)
-		.log().uri()
-		.log().method()
-		.log().headers()
+		.spec(SpecUtil.requestSpec())
 		.when().get("dashboard/count")
 		.then()
-		.log().all()
-		.statusCode(401);
+		.spec(SpecUtil.responseSpec_TEXT(401));
 	}
 }
