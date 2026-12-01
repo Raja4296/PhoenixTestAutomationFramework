@@ -5,6 +5,9 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 import org.testng.annotations.Test;
 
+import com.api.constant.Role;
+import com.api.utils.SpecUtil;
+
 import static com.api.constant.Role.*;
 import static com.api.utils.AuthTokenProvider.*;
 import static com.api.utils.ConfigManager.*;
@@ -16,15 +19,11 @@ public class MasterAPITest {
 	@Test
 	public void verifyMasterAPIResponse() {
 		given()
-		.baseUri(getProperty("BASE_URI"))
-		.contentType("")
-		.header("Authorization", getToken(FD))
-		.log().uri()
-		.log().headers()
+		.spec(SpecUtil.requestSpecWithAuth(Role.FD))
 		.when().post("master")
 		.then()
 		.log().all()
-		.statusCode(200)
+		.spec(SpecUtil.responseSpec_OK())
 		.body("$", hasKey("message"))
 		.body("message", equalTo("Success"))
 		.body("data", notNullValue())
@@ -37,12 +36,9 @@ public class MasterAPITest {
 	@Test
 	public void invalidTokenMasterAPItest() {
 		given()
-		.baseUri(getProperty("BASE_URI"))
-		.contentType("")
-		.header("Authorization", "")
+		.spec(SpecUtil.requestSpec())
 		.when().post("master")
 		.then()
-		.log().all()
-		.statusCode(401);
+		.and().spec(SpecUtil.responseSpec_TEXT(401));
 	}
 }
