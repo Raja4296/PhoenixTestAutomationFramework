@@ -6,8 +6,9 @@ import java.io.IOException;
 
 import static  org.hamcrest.Matchers.*;
 import com.api.constant.Role;
+import com.api.request.model.UserCredentials;
+
 import static com.api.constant.Role.*;
-import com.api.pojo.UserCredentials;
 
 import io.restassured.http.ContentType;
 

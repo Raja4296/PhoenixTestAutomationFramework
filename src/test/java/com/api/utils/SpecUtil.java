@@ -3,7 +3,7 @@ package com.api.utils;
 import org.hamcrest.Matchers;
 
 import com.api.constant.Role;
-import com.api.pojo.UserCredentials;
+import com.api.request.model.UserCredentials;
 
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
@@ -42,6 +42,22 @@ public class SpecUtil {
 		.build();
 		return requestSpec;
 	}
+	
+	public static RequestSpecification requestSpecWithAuth(Role role,Object payload) {
+		RequestSpecification requestSpec = new RequestSpecBuilder()
+		.setBaseUri(ConfigManager.getProperty("BASE_URI"))
+		.setContentType(ContentType.JSON)
+		.setAccept(ContentType.JSON)
+		.addHeader("Authorization", AuthTokenProvider.getToken(role))
+		.setBody(payload)
+		.log(LogDetail.URI)
+		.log(LogDetail.METHOD)
+		.log(LogDetail.HEADERS)
+		.log(LogDetail.BODY)
+		.build();
+		return requestSpec;
+	}
+	
 	
 	//POST---PUT---PATCH
 	public static RequestSpecification requestSpec(Object userCreds) {
