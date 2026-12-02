@@ -13,6 +13,7 @@ import com.api.request.model.Customer;
 import com.api.request.model.CustomerAddress;
 import com.api.request.model.CustomerProduct;
 import com.api.request.model.Problems;
+import static com.api.utils.DateTimeUtil.*;
 import com.api.utils.SpecUtil;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.*;
@@ -27,7 +28,7 @@ public class CreateJobAPITest {
 		
 		Customer customer = new Customer("Rajapandi", "R", "9994017067", "", "rajapandi@gmail.com", "");
 		CustomerAddress customer_address = new CustomerAddress("24", "home", "vignesh nagar", "adyar", "adyar", 600020, "india", "Tamilnadu");
-		CustomerProduct customer_product = new CustomerProduct("2021-06-15T18:30:00.000Z", "58015467817799", "58015467817799", "58015467817799", "2021-06-15T18:30:00.000Z", 1, 2);
+		CustomerProduct customer_product = new CustomerProduct(getTimeWithDaysAgo(10), "58015467817799", "58015467817799", "58015467817799", getTimeWithDaysAgo(10), 1, 2);
 		Problems problems = new Problems(1, "Battery issue");
 		List<Problems> problemsList = new ArrayList<Problems>();
 		problemsList.add(problems);
