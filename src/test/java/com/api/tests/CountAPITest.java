@@ -1,37 +1,26 @@
 package com.api.tests;
 
-import static com.api.constant.Role.FD;
-import static com.api.utils.AuthTokenProvider.getToken;
-import static com.api.utils.ConfigManager.getProperty;
 import static io.restassured.RestAssured.given;
-import static io.restassured.http.ContentType.JSON;
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.Matchers.containsInAnyOrder;
-import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.everyItem;
-import static org.hamcrest.Matchers.greaterThanOrEqualTo;
-import static org.hamcrest.Matchers.lessThan;
-import static org.hamcrest.Matchers.notNullValue;
+import static io.restassured.module.jsv.JsonSchemaValidator.*;
+import static org.hamcrest.Matchers.*;
 
 import org.testng.annotations.Test;
 
-import com.api.constant.Role;
-import com.api.utils.SpecUtil;
-
-import io.restassured.http.Header;
+import static com.api.constant.Role.*;
+import static com.api.utils.SpecUtil.*;
 
 public class CountAPITest {
 
-	@Test
+	@Test(description = "Verify if Count API is giving correct response", groups= {"api", "regression","smoke"})
 	public void verifyCountAPIResponse(){
 		
 		given()
-		.spec(SpecUtil.requestSpecWithAuth(Role.FD))
+		.spec(requestSpecWithAuth(FD))
 		.when()
 		.get("dashboard/count")
 		.then()
 		.log().all().and()
-		.spec(SpecUtil.responseSpec_OK())
+		.spec(responseSpec_OK())
 		.body("message", equalTo("Success"))
 		.body("data", notNullValue())
 		.body("data.size()", equalTo(3))
@@ -41,12 +30,12 @@ public class CountAPITest {
 		.body("data.key", containsInAnyOrder("pending_for_delivery","created_today","pending_fst_assignment"));
 	}
 	
-	@Test
+	@Test(description = "Verify if count API is giving correct status code for invalid token", groups= {"api", "negative","regression","smoke"})
 	public void countAPITest_missingAuthToken() {
 		given()
-		.spec(SpecUtil.requestSpec())
+		.spec(requestSpec())
 		.when().get("dashboard/count")
 		.then()
-		.spec(SpecUtil.responseSpec_TEXT(401));
+		.spec(responseSpec_TEXT(401));
 	}
 }
