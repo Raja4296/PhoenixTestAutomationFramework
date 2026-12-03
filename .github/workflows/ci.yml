@@ -2,9 +2,9 @@ name: Phoenix Test Automation Wrokflow
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "master", "feature/**" ]
   pull_request:
-    branches: [ "master" ]
+    branches: [ "master", "feature/**" ]
   schedule:
     - cron: "30 18 * * *"
   workflow_dispatch:
