@@ -2,9 +2,9 @@ name: Phoenix Test Automation Wrokflow
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "master", "feature/**" ]
   pull_request:
-    branches: [ "master" ]
+    branches: [ "master", "feature/**" ]
   schedule:
     - cron: "30 18 * * *"
   workflow_dispatch:
@@ -34,8 +34,15 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
         cache: maven
+
+    - name: Default values for Execution
+      id: default
+      run: |
+            echo "suiteXmlFile=${{ github.event.inputs.suiteXmlFile || 'testng.xml'}}" >> $GITHUB_OUTPUT
+            echo "env=${{ github.event.inputs.env || 'qa'}}" >> $GITHUB_OUTPUT
+            
     - name: Executing Test Automation Framework
-      run: mvn clean test -DsuiteXmlFile="${{ github.event.inputs.suiteXmlFile }}" -Denv="${{ github.event.inputs.env }}"
+      run: mvn clean test -DsuiteXmlFile="${{ steps.default.outputs.suiteXmlFile }}" -Denv="${{ steps.default.outputs.env }}"
 
     - name: Upload a Build Artifact
       if: always()
