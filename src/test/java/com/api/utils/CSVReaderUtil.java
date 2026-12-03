@@ -2,6 +2,7 @@ package com.api.utils;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Iterator;
 import java.util.List;
 
 import com.dataproviders.api.bean.UserBean;
@@ -15,8 +16,8 @@ public class CSVReaderUtil {
 		
 	}
 	
-	public static void loadCSV() {
-		InputStream is = Thread.currentThread().getContextClassLoader().getResourceAsStream("testData/LoginCreds.csv");
+	public static Iterator<UserBean> loadCSV(String pathOfCsvFile) {
+		InputStream is = Thread.currentThread().getContextClassLoader().getResourceAsStream(pathOfCsvFile);
 		InputStreamReader isr = new InputStreamReader(is);
 		CSVReader csvReader = new CSVReader(isr);
 		
@@ -27,6 +28,7 @@ public class CSVReaderUtil {
 				.build();
 		
 		List<UserBean> userList= csvToBean.parse();
+		return userList.iterator();
 	}
 
 }
