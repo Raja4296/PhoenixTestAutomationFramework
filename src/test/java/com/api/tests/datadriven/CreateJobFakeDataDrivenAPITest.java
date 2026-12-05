@@ -17,7 +17,6 @@ public class CreateJobFakeDataDrivenAPITest {
 	@Test(description = "Verify if Create job API is able to create imwarranty jobs", groups= {"api", "regression","smoke"},
 			dataProviderClass = com.dataproviders.DataProvidersUtil.class, dataProvider = "CreateJobAPIFakerDataProvider")
 	public void createJobAPITest(CreateJobPayload createJobPayload) {
-		
 		given()
 		.spec(requestSpecWithAuth(FD,createJobPayload))
 		.when()

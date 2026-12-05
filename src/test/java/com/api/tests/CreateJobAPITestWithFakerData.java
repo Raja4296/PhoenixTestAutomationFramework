@@ -20,7 +20,6 @@ public class CreateJobAPITestWithFakerData {
 	
 	@BeforeMethod(description = "creating create job api request payload")
 	public void setup() {
-		
 		createJobPayload = FakerDataGenerator.generateFakeCreateJobData();
 		}
 	

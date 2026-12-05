@@ -24,6 +24,7 @@ public class FakerDataGenerator {
 	private final static int MST_OEM_ID = 1;
 	private final static int PRODUCT_ID = 1;
 	private final static int MST_MODEL_ID = 1;
+	private final static int validProblemsId[] = {1,2,3,4,5,6,7,8,9,10,11,12,15,16,17,19,20,22,24,26,27,28,29};
 	
 	private FakerDataGenerator() {
 		
@@ -54,8 +55,8 @@ public class FakerDataGenerator {
 
 	private static List<Problems> generateFakeProblemsData() {
 		String fakeSentence = faker.lorem().sentence(4);
-		int problemNumber = RANDOM.nextInt(26)+1;
-		Problems problems = new Problems(problemNumber, fakeSentence);
+		int randomIndex = RANDOM.nextInt(validProblemsId.length);
+		Problems problems = new Problems(validProblemsId[randomIndex], fakeSentence);
 		
 		List<Problems> problemList = new ArrayList<Problems>();
 		problemList.add(problems);
