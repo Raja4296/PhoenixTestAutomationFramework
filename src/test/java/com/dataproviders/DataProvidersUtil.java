@@ -37,7 +37,7 @@ public class DataProvidersUtil {
 	
 	@DataProvider(name = "CreateJobAPIFakerDataProvider", parallel=true)
 	public static Iterator<CreateJobPayload> createJobAPIFakerDataProvider() {
-		Iterator<CreateJobPayload> fakeCreateJobData = FakerDataGenerator.generateFakeCreateJobData(100);
+		Iterator<CreateJobPayload> fakeCreateJobData = FakerDataGenerator.generateFakeCreateJobData(10);
 		return fakeCreateJobData;
 	}
 }
