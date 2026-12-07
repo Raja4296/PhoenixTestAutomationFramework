@@ -6,6 +6,8 @@
       <class name="com.api.tests.datadriven.LoginAPIDataDrivenTest"/>
        <class name="com.api.tests.datadriven.CreateJobDataDrivenAPITest"/>
         <class name="com.api.tests.datadriven.CreateJobFakeDataDrivenAPITest"/>
+         <class name="com.api.tests.datadriven.CreateJobDBDataDrivenAPITest"/>
+        
     </classes>
   </test>
 </suite>
