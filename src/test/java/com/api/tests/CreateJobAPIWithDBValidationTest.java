@@ -31,9 +31,11 @@ import com.api.request.model.Problems;
 import com.database.dao.CustomerAddressDao;
 import com.database.dao.CustomerDao;
 import com.database.dao.CustomerProductDao;
+import com.database.dao.MapJobProblemDao;
 import com.database.model.CustomerAddressDBModel;
 import com.database.model.CustomerDBModel;
 import com.database.model.CustomerProductDBModel;
+import com.database.model.MapJobProblemDBModel;
 
 import io.restassured.response.Response;
 
@@ -43,12 +45,13 @@ public class CreateJobAPIWithDBValidationTest {
 	Customer customer;
 	CustomerAddress customer_address;
 	CustomerProduct customer_product;
+	Problems problems;
 	@BeforeMethod(description = "creating create job api request payload")
 	public void setup() {
 		customer = new Customer("Rajapandi", "R", "9994017067", "", "rajapandi@gmail.com", "");
 		customer_address = new CustomerAddress("24", "home", "vignesh nagar", "adyar", "adyar", 600020, "india", "Tamilnadu");
 		customer_product = new CustomerProduct(getTimeWithDaysAgo(10), "55899967814433", "55899967814433", "55899967814433", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(), Model.NEXUS_2_BLUE.getCode());
-		Problems problems = new Problems(Problem.SMARTPHONE_IS_RUNNING_SLOW.getCode(), "Battery issue");
+		problems = new Problems(Problem.SMARTPHONE_IS_RUNNING_SLOW.getCode(), "Battery issue");
 		List<Problems> problemsList = new ArrayList<Problems>();
 		problemsList.add(problems);
 		createJobPayload = new CreateJobPayload(ServiceLocation.SERVICE_LOCATION_A.getCode(), Platform.FRONT_DESK.getCode(), Warranty_Status.IN_WARRANTY.getCode(), OEM.GOOGLE.getCode(), customer, customer_address, customer_product, problemsList);
@@ -88,6 +91,11 @@ public class CreateJobAPIWithDBValidationTest {
 		Assert.assertEquals(customerAddressDBData.getPincode(), customer_address.pincode());
 		Assert.assertEquals(customerAddressDBData.getCountry(), customer_address.country());
 		Assert.assertEquals(customerAddressDBData.getState(), customer_address.state());
+		
+		int tr_job_head_id = response.then().extract().body().jsonPath().getInt("data.id");
+		MapJobProblemDBModel mapJobProblemDBModel = MapJobProblemDao.getProblemDetails(tr_job_head_id);
+		Assert.assertEquals(mapJobProblemDBModel.getMst_problem_id(), createJobPayload.problems().get(0).id());
+		Assert.assertEquals(mapJobProblemDBModel.getRemark(), createJobPayload.problems().get(0).remark());
 		
 		CustomerProductDBModel customerProductDBData = CustomerProductDao.getProductInfo(product_ID);
 		Assert.assertEquals(customerProductDBData.getMst_model_id(), customer_product.mst_model_id());

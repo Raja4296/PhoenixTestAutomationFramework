@@ -33,9 +33,11 @@ import com.api.response.model.CreateJobResponseModel;
 import com.database.dao.CustomerAddressDao;
 import com.database.dao.CustomerDao;
 import com.database.dao.CustomerProductDao;
+import com.database.dao.MapJobProblemDao;
 import com.database.model.CustomerAddressDBModel;
 import com.database.model.CustomerDBModel;
 import com.database.model.CustomerProductDBModel;
+import com.database.model.MapJobProblemDBModel;
 
 import io.restassured.response.Response;
 
@@ -97,7 +99,11 @@ public class CreateJobAPIWithDBValidationTest2 {
 		Assert.assertEquals(customerProductDBData.getPopurl(), customer_product.popurl());
 		Assert.assertEquals(customerProductDBData.getImei2(), customer_product.imei2());
 		Assert.assertEquals(customerProductDBData.getImei1(), customer_product.imei1());
-		Assert.assertEquals(customerProductDBData.getSerial_number(), customer_product.serial_number());
-//		
+		Assert.assertEquals(customerProductDBData.getSerial_number(), customer_product.serial_number());	
+		
+		int tr_job_head_id = createJobResponseModel.getData().getId();
+		MapJobProblemDBModel mapJobProblemDBModel = MapJobProblemDao.getProblemDetails(tr_job_head_id);
+		Assert.assertEquals(mapJobProblemDBModel.getMst_problem_id(), createJobPayload.problems().get(0).id());
+		Assert.assertEquals(mapJobProblemDBModel.getRemark(), createJobPayload.problems().get(0).remark());
 	}
 }
