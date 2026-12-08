@@ -54,6 +54,9 @@ public class CreateJobPayloadDataDao {
 				tr_job_head.id 
 				limit 5;
 				""";
+	private CreateJobPayloadDataDao() {
+		
+	}
 	
 	public static List<CreateJobBean> getCreateJobpayloadData() {
 		Connection conn = null;
