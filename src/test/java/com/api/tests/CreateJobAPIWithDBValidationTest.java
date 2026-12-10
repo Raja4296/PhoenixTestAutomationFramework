@@ -31,10 +31,12 @@ import com.api.request.model.Problems;
 import com.database.dao.CustomerAddressDao;
 import com.database.dao.CustomerDao;
 import com.database.dao.CustomerProductDao;
+import com.database.dao.JobHeadDao;
 import com.database.dao.MapJobProblemDao;
 import com.database.model.CustomerAddressDBModel;
 import com.database.model.CustomerDBModel;
 import com.database.model.CustomerProductDBModel;
+import com.database.model.JobHeadDBModel;
 import com.database.model.MapJobProblemDBModel;
 
 import io.restassured.response.Response;
@@ -50,7 +52,7 @@ public class CreateJobAPIWithDBValidationTest {
 	public void setup() {
 		customer = new Customer("Rajapandi", "R", "9994017067", "", "rajapandi@gmail.com", "");
 		customer_address = new CustomerAddress("24", "home", "vignesh nagar", "adyar", "adyar", 600020, "india", "Tamilnadu");
-		customer_product = new CustomerProduct(getTimeWithDaysAgo(10), "55899967814433", "55899967814433", "55899967814433", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(), Model.NEXUS_2_BLUE.getCode());
+		customer_product = new CustomerProduct(getTimeWithDaysAgo(10), "84599967814433", "84599967814433", "84599967814433", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(), Model.NEXUS_2_BLUE.getCode());
 		problems = new Problems(Problem.SMARTPHONE_IS_RUNNING_SLOW.getCode(), "Battery issue");
 		List<Problems> problemsList = new ArrayList<Problems>();
 		problemsList.add(problems);
@@ -97,6 +99,12 @@ public class CreateJobAPIWithDBValidationTest {
 		Assert.assertEquals(mapJobProblemDBModel.getMst_problem_id(), createJobPayload.problems().get(0).id());
 		Assert.assertEquals(mapJobProblemDBModel.getRemark(), createJobPayload.problems().get(0).remark());
 		
+		JobHeadDBModel jobHeadDBData = JobHeadDao.getDataFromJobHead(customer_ID);
+		Assert.assertEquals(jobHeadDBData.getMst_oem_id(), createJobPayload.mst_oem_id());
+		Assert.assertEquals(jobHeadDBData.getMst_platform_id(), createJobPayload.mst_platform_id());
+		Assert.assertEquals(jobHeadDBData.getMst_service_location_id(), createJobPayload.mst_service_location_id());
+		Assert.assertEquals(jobHeadDBData.getMst_warrenty_status_id(), createJobPayload.mst_warrenty_status_id());
+	
 		CustomerProductDBModel customerProductDBData = CustomerProductDao.getProductInfo(product_ID);
 		Assert.assertEquals(customerProductDBData.getMst_model_id(), customer_product.mst_model_id());
 		Assert.assertEquals(customerProductDBData.getDop(), customer_product.dop());

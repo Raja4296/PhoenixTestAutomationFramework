@@ -11,7 +11,7 @@ import com.database.model.MapJobProblemDBModel;
 public class MapJobProblemDao {
 
 	private static final String PROBLEM_QUERY = """
-			Select * from map_job_problem where tr_job_head_id = ?
+			Select * from map_job_problem where tr_job_head_id =?
 			""";
 
 	private MapJobProblemDao() {
@@ -33,7 +33,7 @@ public class MapJobProblemDao {
 
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+		System.err.print(e.getMessage());
 		}
 		return mapJobProblemDBModel;
 	}
