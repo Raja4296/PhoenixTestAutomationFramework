@@ -8,11 +8,17 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.startsWith;
 
+import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import com.api.request.model.CreateJobPayload;
+import com.api.request.model.Customer;
 import com.api.utils.FakerDataGenerator;
+import com.database.dao.CustomerAddressDao;
+import com.database.dao.CustomerDao;
+import com.database.model.CustomerAddressDBModel;
+import com.database.model.CustomerDBModel;
 
 public class CreateJobAPITestWithFakerData {
 	
@@ -26,7 +32,7 @@ public class CreateJobAPITestWithFakerData {
 	@Test(description = "Verify if Create job API is able to create imwarranty jobs", groups= {"api", "regression","smoke"})
 	public void createJobAPITest() {
 		
-		given()
+		int customerId=given()
 		.spec(requestSpecWithAuth(FD,createJobPayload))
 		.when()
 		.post("job/create")
@@ -35,6 +41,26 @@ public class CreateJobAPITestWithFakerData {
 		.body(matchesJsonSchemaInClasspath("response-schema/CreateJobAPIResponseScheme.json")).and()
 		.body("message", equalTo("Job created successfully. "))
 		.body("data.mst_service_location_id",equalTo(1))
-		.body("data.job_number",startsWith("JOB_"));
+		.body("data.job_number",startsWith("JOB_"))
+		.extract().body().jsonPath().getInt("data.tr_customer_id");
+		
+		Customer expectedCustomerData = createJobPayload.customer();
+		CustomerDBModel actualCustomerData = CustomerDao.getCustomerInfo(customerId);
+		Assert.assertEquals(expectedCustomerData.first_name(), actualCustomerData.getFirst_name());
+		Assert.assertEquals(expectedCustomerData.last_name(), actualCustomerData.getLast_name());
+		Assert.assertEquals(expectedCustomerData.mobile_number(), actualCustomerData.getMobile_number());
+		Assert.assertEquals(expectedCustomerData.mobile_number_alt(), actualCustomerData.getMobile_number_alt());
+		Assert.assertEquals(expectedCustomerData.email_id(), actualCustomerData.getEmail_id());
+		Assert.assertEquals(expectedCustomerData.email_id_alt(), actualCustomerData.getEmail_id_alt());
+		
+		CustomerAddressDBModel customerAddressDBData= CustomerAddressDao.getCustomerAddressData(actualCustomerData.getTr_customer_address_id());
+		Assert.assertEquals(customerAddressDBData.getFlat_number(), createJobPayload.customer_address().flat_number());
+		Assert.assertEquals(customerAddressDBData.getApartment_name(), createJobPayload.customer_address().apartment_name());
+		Assert.assertEquals(customerAddressDBData.getStreet_name(), createJobPayload.customer_address().street_name());
+		Assert.assertEquals(customerAddressDBData.getLandmark(), createJobPayload.customer_address().landmark());
+		Assert.assertEquals(customerAddressDBData.getArea(), createJobPayload.customer_address().area());
+		Assert.assertEquals(customerAddressDBData.getPincode(), createJobPayload.customer_address().pincode());
+		Assert.assertEquals(customerAddressDBData.getCountry(), createJobPayload.customer_address().country());
+		Assert.assertEquals(customerAddressDBData.getState(), createJobPayload.customer_address().state());
 	}
 }
