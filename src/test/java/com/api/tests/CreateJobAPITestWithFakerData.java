@@ -17,8 +17,12 @@ import com.api.request.model.Customer;
 import com.api.utils.FakerDataGenerator;
 import com.database.dao.CustomerAddressDao;
 import com.database.dao.CustomerDao;
+import com.database.dao.JobHeadDao;
+import com.database.dao.MapJobProblemDao;
 import com.database.model.CustomerAddressDBModel;
 import com.database.model.CustomerDBModel;
+import com.database.model.JobHeadDBModel;
+import com.database.model.MapJobProblemDBModel;
 
 public class CreateJobAPITestWithFakerData {
 	
@@ -62,5 +66,12 @@ public class CreateJobAPITestWithFakerData {
 		Assert.assertEquals(customerAddressDBData.getPincode(), createJobPayload.customer_address().pincode());
 		Assert.assertEquals(customerAddressDBData.getCountry(), createJobPayload.customer_address().country());
 		Assert.assertEquals(customerAddressDBData.getState(), createJobPayload.customer_address().state());
+		
+		JobHeadDBModel jobHeadDBData = JobHeadDao.getDataFromJobHead(customerId);
+		Assert.assertEquals(jobHeadDBData.getMst_oem_id(), createJobPayload.mst_oem_id());
+		Assert.assertEquals(jobHeadDBData.getMst_platform_id(), createJobPayload.mst_platform_id());
+		Assert.assertEquals(jobHeadDBData.getMst_service_location_id(), createJobPayload.mst_service_location_id());
+		Assert.assertEquals(jobHeadDBData.getMst_warrenty_status_id(), createJobPayload.mst_warrenty_status_id());
+	
 	}
 }
