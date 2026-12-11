@@ -27,7 +27,7 @@ public class MapJobProblemDao {
 			ps.setInt(1, tr_job_head_id);
 			ResultSet rs = ps.executeQuery();
 			while (rs.next()) {
-				mapJobProblemDBModel = new MapJobProblemDBModel(rs.getInt("id"), rs.getInt("tr_job_head__id"),
+				mapJobProblemDBModel = new MapJobProblemDBModel(rs.getInt("id"), rs.getInt("tr_job_head_id"),
 						rs.getInt("mst_problem_id"), rs.getString("remark"));
 			}
 
