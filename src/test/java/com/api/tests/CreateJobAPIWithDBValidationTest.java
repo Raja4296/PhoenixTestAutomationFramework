@@ -52,7 +52,7 @@ public class CreateJobAPIWithDBValidationTest {
 	public void setup() {
 		customer = new Customer("Rajapandi", "R", "9994017067", "", "rajapandi@gmail.com", "");
 		customer_address = new CustomerAddress("24", "home", "vignesh nagar", "adyar", "adyar", 600020, "india", "Tamilnadu");
-		customer_product = new CustomerProduct(getTimeWithDaysAgo(10), "84599967814433", "84599967814433", "84599967814433", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(), Model.NEXUS_2_BLUE.getCode());
+		customer_product = new CustomerProduct(getTimeWithDaysAgo(10), "84469967556433", "84469967556433", "84469967556433", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(), Model.NEXUS_2_BLUE.getCode());
 		problems = new Problems(Problem.SMARTPHONE_IS_RUNNING_SLOW.getCode(), "Battery issue");
 		List<Problems> problemsList = new ArrayList<Problems>();
 		problemsList.add(problems);
