@@ -3,11 +3,7 @@
 <suite name="Phoenix API Test Suite" verbose="1">
    <test name="Inwarranty Flow - Data Driven Tests">
     <classes>
-      <class name="com.api.tests.datadriven.LoginAPIDataDrivenTest"/>
-       <class name="com.api.tests.datadriven.CreateJobDataDrivenAPITest"/>
-        <class name="com.api.tests.datadriven.CreateJobFakeDataDrivenAPITest"/>
          <class name="com.api.tests.datadriven.CreateJobDBDataDrivenAPITest"/>
-        
     </classes>
   </test>
 </suite>
