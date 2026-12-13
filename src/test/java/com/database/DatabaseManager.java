@@ -5,13 +5,16 @@ import java.sql.SQLException;
 
 import com.api.utils.ConfigManager;
 import com.api.utils.EnvUtil;
+import com.api.utils.VaultDBConfig;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
 public class DatabaseManager {
-	private static final String DB_URL = EnvUtil.getValue("DB_URL");
-	private static final String DB_USERNAME = EnvUtil.getValue("DB_USER_NAME");
-	private static final String DB_PASSWORD = EnvUtil.getValue("DB_PASSWORD");
+	private static boolean isVaultUp=true;
+	private static final String DB_URL = loadSecret("DB_URL");
+	private static final String DB_USERNAME = loadSecret("DB_USERNAME");
+	private static final String DB_PASSWORD = loadSecret("DB_PASSWORD");
+	
 	private static final String MAXIMUM_POOL_SIZE = ConfigManager.getProperty("MAXIMUM_POOL_SIZE");
 	private static final String MINIMUM_IDLE = ConfigManager.getProperty("MINIMUM_IDLE");
 	private static final String CONNECTION_TIMEOUT = ConfigManager.getProperty("CONNECTION_TIMEOUT");
@@ -52,4 +55,21 @@ public class DatabaseManager {
 		conn = hikariDs.getConnection();
 		return conn;
 	}
+	
+	public static String loadSecret(String key) {
+		String value=null;
+		if(isVaultUp) {
+		value = VaultDBConfig.getVaultSecret(key);
+		if(value == null) {
+			System.err.println("Vault is down!! or Some issue with vault!!");
+			isVaultUp=false;
+		}else {
+			return value;
+		}
+		}
+		System.out.println("Reading value from ENV...");
+		value=EnvUtil.getValue(key);
+		return value;
+	}
+	
 }
