@@ -10,6 +10,7 @@ import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
 public class DatabaseManager {
+	
 	private static boolean isVaultUp=true;
 	private static final String DB_URL = loadSecret("DB_URL");
 	private static final String DB_USERNAME = loadSecret("DB_USERNAME");
