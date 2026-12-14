@@ -1,6 +1,6 @@
 package com.api.tests;
-import static io.restassured.RestAssured.given;
-
+import static com.api.utils.SpecUtil.responseSpec_OK;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.Matchers.equalTo;
 
 import java.io.IOException;
@@ -9,24 +9,21 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import com.api.request.model.UserCredentials;
-import static com.api.utils.SpecUtil.*;
-
-import static io.restassured.module.jsv.JsonSchemaValidator.*;
+import com.api.services.AuthService;
 
 public class LoginAPITest {
 	private UserCredentials creds;
+	private AuthService authService;
 	
 	@BeforeMethod(description = "Create the payload for the login API")
 	public void setup() {
 		creds = new UserCredentials("iamfd", "password");
+		authService = new AuthService();
 	}
 
 	@Test(description = "Verify if login API is working for FD user", groups= {"api", "regression","smoke"})
 	public void loginAPITest() throws IOException {
-		given()
-		.spec(requestSpec(creds))
-		.when()
-		.post("login")
+		authService.login(creds)
 		.then()
 		.log().all()
 		.spec(responseSpec_OK())
