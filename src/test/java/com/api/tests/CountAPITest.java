@@ -1,23 +1,36 @@
 package com.api.tests;
 
+import static com.api.constant.Role.FD;
+import static com.api.utils.SpecUtil.requestSpec;
+import static com.api.utils.SpecUtil.requestSpecWithAuth;
+import static com.api.utils.SpecUtil.responseSpec_OK;
+import static com.api.utils.SpecUtil.responseSpec_TEXT;
 import static io.restassured.RestAssured.given;
-import static io.restassured.module.jsv.JsonSchemaValidator.*;
-import static org.hamcrest.Matchers.*;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.everyItem;
+import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+import static org.hamcrest.Matchers.notNullValue;
 
+import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
-import static com.api.constant.Role.*;
-import static com.api.utils.SpecUtil.*;
+import com.api.constant.Role;
+import com.api.services.DashboardService;
 
 public class CountAPITest {
+	
+	private DashboardService dashboardService;
+	
+	@BeforeTest(description = "Initializing the dashboard service")
+	public void setUp() {
+		dashboardService= new DashboardService();
+	}
 
 	@Test(description = "Verify if Count API is giving correct response", groups= {"api", "regression","smoke"})
 	public void verifyCountAPIResponse(){
-		
-		given()
-		.spec(requestSpecWithAuth(FD))
-		.when()
-		.get("dashboard/count")
+		dashboardService.count(Role.FD)
 		.then()
 		.log().all().and()
 		.spec(responseSpec_OK())
@@ -32,9 +45,7 @@ public class CountAPITest {
 	
 	@Test(description = "Verify if count API is giving correct status code for invalid token", groups= {"api", "negative","regression","smoke"})
 	public void countAPITest_missingAuthToken() {
-		given()
-		.spec(requestSpec())
-		.when().get("dashboard/count")
+		dashboardService.countWithNoAuth()
 		.then()
 		.spec(responseSpec_TEXT(401));
 	}

@@ -21,6 +21,7 @@ import com.api.constant.OEM;
 import com.api.constant.Platform;
 import com.api.constant.Problem;
 import com.api.constant.Product;
+import com.api.constant.Role;
 import com.api.constant.ServiceLocation;
 import com.api.constant.Warranty_Status;
 import com.api.request.model.CreateJobPayload;
@@ -28,6 +29,7 @@ import com.api.request.model.Customer;
 import com.api.request.model.CustomerAddress;
 import com.api.request.model.CustomerProduct;
 import com.api.request.model.Problems;
+import com.api.services.JobService;
 import com.database.dao.CustomerAddressDao;
 import com.database.dao.CustomerDao;
 import com.database.dao.CustomerProductDao;
@@ -42,13 +44,13 @@ import com.database.model.MapJobProblemDBModel;
 import io.restassured.response.Response;
 
 public class CreateJobAPIWithDBValidationTest {
-	
-	CreateJobPayload createJobPayload;
-	Customer customer;
-	CustomerAddress customer_address;
-	CustomerProduct customer_product;
-	Problems problems;
-	@BeforeMethod(description = "creating create job api request payload")
+	private JobService jobService;
+	private CreateJobPayload createJobPayload;
+	private Customer customer;
+	private CustomerAddress customer_address;
+	private CustomerProduct customer_product;
+	private Problems problems;
+	@BeforeMethod(description = "creating create job api request payload and initializing Job service")
 	public void setup() {
 		customer = new Customer("Rajapandi", "R", "9994017067", "", "rajapandi@gmail.com", "");
 		customer_address = new CustomerAddress("24", "home", "vignesh nagar", "adyar", "adyar", 600020, "india", "Tamilnadu");
@@ -57,14 +59,12 @@ public class CreateJobAPIWithDBValidationTest {
 		List<Problems> problemsList = new ArrayList<Problems>();
 		problemsList.add(problems);
 		createJobPayload = new CreateJobPayload(ServiceLocation.SERVICE_LOCATION_A.getCode(), Platform.FRONT_DESK.getCode(), Warranty_Status.IN_WARRANTY.getCode(), OEM.GOOGLE.getCode(), customer, customer_address, customer_product, problemsList);
+		jobService = new JobService();
 	}
 	
 	@Test(description = "Verify if Create job API is able to create inwarranty jobs", groups= {"api", "regression","smoke"})
 	public void createJobAPITest() {
-		Response response = given()
-		.spec(requestSpecWithAuth(FD,createJobPayload))
-		.when()
-		.post("job/create")
+		Response response = jobService.createJob(Role.FD, createJobPayload)
 		.then()
 		.spec(responseSpec_OK())
 		.body(matchesJsonSchemaInClasspath("response-schema/CreateJobAPIResponseScheme.json")).and()
