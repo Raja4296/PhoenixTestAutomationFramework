@@ -1,25 +1,32 @@
 package com.api.utils;
 
 import java.io.FileNotFoundException;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-public class ConfigManager {
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
-//WAP to read properties file from src/test/resources/config/config.properties
+public class ConfigManager {
 
 	private static Properties prop = new Properties();
 	private static String path = "config/config.properties";
 	private static String env;
+	
+	private static final Logger LOGGER = LogManager.getLogger(ConfigManager.class);
 
 	private ConfigManager() {
 		
 	}
 
 	static {
+		LOGGER.info("Reading env value passed from terminal");
+		if(System.getProperty("env")==null) {
+			LOGGER.warn("Env variable is not set... using qa as the env");
+		}
 		env = System.getProperty("env", "qa");
+		LOGGER.info("Running the test in the env {}",env);
 		env = env.toLowerCase().trim();
 		
 		switch (env){
@@ -31,19 +38,22 @@ public class ConfigManager {
 
 		default -> path = "config/config.qa.properties";
 		}
+		LOGGER.info("Using the properties file from the path {}", path);
+		
 		InputStream file = Thread.currentThread().getContextClassLoader()
 				.getResourceAsStream(path);
 	
 		if(file==null) {
+			LOGGER.error("Cannot find the file at the path {}", path);
 			throw new RuntimeException("Cannot find file at the path");
 		}
 		try {
 			prop.load(file);
 		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
+			LOGGER.error("Cannot find the file at the path {}", path,e);
 			e.printStackTrace();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+			LOGGER.error("Something went wrong, Please check the file {}", path,e);
 			e.printStackTrace();
 		}
 	}
