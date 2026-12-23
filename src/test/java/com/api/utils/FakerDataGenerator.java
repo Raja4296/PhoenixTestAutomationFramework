@@ -6,6 +6,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.api.request.model.CreateJobPayload;
 import com.api.request.model.Customer;
 import com.api.request.model.CustomerAddress;
@@ -26,11 +29,14 @@ public class FakerDataGenerator {
 	private final static int MST_MODEL_ID = 1;
 	private final static int validProblemsId[] = {1,2,3,4,5,6,7,8,9,10,11,12,15,16,17,19,20,22,24,26,27,28,29};
 	
+	private static final Logger LOGGER = LogManager.getLogger(FakerDataGenerator.class);
+	
 	private FakerDataGenerator() {
 		
 	}
 	
 	public static CreateJobPayload generateFakeCreateJobData() {
+		LOGGER.info("Generating fake payload for create job");
 		Customer customer =  generateFakeCustomerData();
 		CustomerAddress customerAddress = generateFakeCustomerAddressData();
 		CustomerProduct customerProduct = generateFakeCustomerProductData();
@@ -41,6 +47,7 @@ public class FakerDataGenerator {
 	}
 	
 	public static Iterator<CreateJobPayload> generateFakeCreateJobData(int count) {
+		LOGGER.info("Generating fake {} payload for create job", count);
 		List<CreateJobPayload> createJobPayloadList = new ArrayList<CreateJobPayload>();
 		for(int i=0; i<count; i++) {
 		Customer customer =  generateFakeCustomerData();
@@ -54,6 +61,7 @@ public class FakerDataGenerator {
 	}
 
 	private static List<Problems> generateFakeProblemsData() {
+		LOGGER.info("Generating fake payload for ProblemsData");
 		int randomCount = RANDOM.nextInt(3)+1;
 		List<Problems> problemList = new ArrayList<Problems>();
 		String fakeSentence;
@@ -70,6 +78,7 @@ public class FakerDataGenerator {
 	}
 
 	private static CustomerProduct generateFakeCustomerProductData() {
+		LOGGER.info("Generating fake payload for Customer product data");
 		String dop = DateTimeUtil.getTimeWithDaysAgo(10);
 		String imeiNumber = faker.numerify("##############");
 		String popurl = faker.internet().url();
@@ -80,6 +89,7 @@ public class FakerDataGenerator {
 	}
 
 	private static CustomerAddress generateFakeCustomerAddressData() {
+		LOGGER.info("Generating fake payload for Customer address data");
 		String flat_number = faker.numerify("P.No.###");
 		String apartment_name = faker.address().streetName();
 		String street_name = faker.address().streetName();
@@ -95,6 +105,7 @@ public class FakerDataGenerator {
 	}
 
 	private static Customer generateFakeCustomerData() {
+		LOGGER.info("Generating fake payload for Customer data");
 		String first_name=faker.name().firstName();
 		String last_name=faker.name().lastName();
 		String mobile_number = faker.numerify("97########");

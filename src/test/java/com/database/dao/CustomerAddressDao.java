@@ -5,10 +5,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.database.DatabaseManager;
 import com.database.model.CustomerAddressDBModel;
 
 public class CustomerAddressDao {
+	
+	private static final Logger LOGGER = LogManager.getLogger(CustomerAddressDao.class);
 
 	private static final String CUSTOMER_ADDRESS_QUERY = """
 					Select id,
@@ -28,18 +33,25 @@ public class CustomerAddressDao {
 
 	public static CustomerAddressDBModel getCustomerAddressData(int customerAddressId) {
 		CustomerAddressDBModel customerAddressModel = null;
+		Connection conn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
 		try {
-			Connection conn = DatabaseManager.getConnection();
-			PreparedStatement ps = conn.prepareStatement(CUSTOMER_ADDRESS_QUERY);
+			LOGGER.info("Getting the connection from the Database manager");
+			
+			conn = DatabaseManager.getConnection();
+			LOGGER.info("Executing the SQL Query {}", CUSTOMER_ADDRESS_QUERY);
+			
+			ps = conn.prepareStatement(CUSTOMER_ADDRESS_QUERY);
 			ps.setInt(1, customerAddressId);
-			ResultSet rs = ps.executeQuery();
+			rs = ps.executeQuery();
 			while (rs.next()) {
 				customerAddressModel = new CustomerAddressDBModel(rs.getInt("id"), rs.getString("flat_number"),
 						rs.getString("apartment_name"), rs.getString("street_name"), rs.getString("landmark"),
 						rs.getString("area"), rs.getInt("pincode"), rs.getString("country"), rs.getString("state"));
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
+			LOGGER.error("Cannot convert the result set to the customerAddressModel bean",e);
 			e.printStackTrace();
 		}
 		return customerAddressModel;

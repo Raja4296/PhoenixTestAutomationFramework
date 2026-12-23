@@ -10,6 +10,9 @@ import static org.hamcrest.Matchers.equalTo;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.api.constant.Role;
 import com.api.request.model.UserCredentials;
 
@@ -18,6 +21,7 @@ import io.restassured.http.ContentType;
 public class AuthTokenProvider {
 	
 	private static Map<Role,String> tokenCache = new ConcurrentHashMap<Role,String>();
+	private static final Logger LOGGER = LogManager.getLogger();
 	
 	private AuthTokenProvider() {
 		
@@ -25,7 +29,9 @@ public class AuthTokenProvider {
 
 	public static String getToken(Role role) {
 		
+		LOGGER.info("Checking if the token for {} is present in the cache",role);
 		if(tokenCache.containsKey(role)) {
+			LOGGER.info("Token found for {}",role);
 			return tokenCache.get(role);
 		}
 		
@@ -48,7 +54,7 @@ public class AuthTokenProvider {
 		.contentType(ContentType.JSON)
 		.accept(ContentType.JSON).body(userCreds).when().post("login").then()
 		.log().ifValidationFails().body("message", equalTo("Success")).extract().body().jsonPath().getString("data.token");
-		
+		LOGGER.info("Token cached for the future request");
 		tokenCache.put(role, token);
 		return token;
 	}

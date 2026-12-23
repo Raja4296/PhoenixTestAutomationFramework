@@ -3,6 +3,9 @@ package com.database;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.api.utils.ConfigManager;
 import com.api.utils.EnvUtil;
 import com.api.utils.VaultDBConfig;
@@ -10,6 +13,8 @@ import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
 public class DatabaseManager {
+	
+	private static final Logger LOGGER = LogManager.getLogger(DatabaseManager.class);
 	
 	private static boolean isVaultUp=true;
 	private static final String DB_URL = loadSecret("DB_URL");
@@ -29,6 +34,7 @@ public class DatabaseManager {
 
 	private static void initializePool() {
 		if (hikariDs == null) {
+			LOGGER.info("Database connection is not avaialable... Creating HikariDataSource");
 			synchronized (DatabaseManager.class) {
 				if (hikariDs == null) {
 					hikariConfig = new HikariConfig();
@@ -42,6 +48,7 @@ public class DatabaseManager {
 					hikariConfig.setMaxLifetime(Integer.parseInt(MAX_LIFETIME_IN_MINS) * 60 * 1000);
 					hikariConfig.setPoolName(HIKARI_POOL_NAME);
 					hikariDs = new HikariDataSource(hikariConfig);
+					LOGGER.info("Hikari Datasource created!!!");
 				}
 			}
 		}
@@ -49,8 +56,10 @@ public class DatabaseManager {
 
 	public static Connection getConnection() throws SQLException {
 		if (hikariDs == null) {
+			LOGGER.info("Initializing the Database connection using HikariCP");
 			initializePool();
 		} else if (hikariDs.isClosed()) {
+			LOGGER.info("HIKARI DATA SOURCE IS CLOSED");
 			throw new SQLException("HIKARI DATA SOURCE IS CLOSED");
 		}
 		conn = hikariDs.getConnection();
@@ -62,13 +71,14 @@ public class DatabaseManager {
 		if(isVaultUp) {
 		value = VaultDBConfig.getVaultSecret(key);
 		if(value == null) {
-			System.err.println("Vault is down!! or Some issue with vault!!");
+			LOGGER.error("Vault is down!! or Some issue with vault!!");
 			isVaultUp=false;
 		}else {
+			LOGGER.error("READING VALUE FOR KEY {} FROM VAULT....",key);
 			return value;
 		}
 		}
-		System.out.println("Reading value from ENV...");
+		LOGGER.info("Reading value from ENV...");
 		value=EnvUtil.getValue(key);
 		return value;
 	}
