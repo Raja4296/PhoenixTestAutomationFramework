@@ -27,7 +27,16 @@ import com.api.request.model.CustomerAddress;
 import com.api.request.model.CustomerProduct;
 import com.api.request.model.Problems;
 import com.api.services.JobService;
+
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 @Listeners(com.listeners.APITestListener.class)
+@Epic("Job Management")
+@Feature("Job Creation")
 public class CreateJobAPITest {
 	
 	private JobService jobService;
@@ -45,6 +54,9 @@ public class CreateJobAPITest {
 		jobService = new JobService();
 	}
 	
+	@Story("FD should be able to create job")
+	@Description("Verify if Create job API is able to create imwarranty jobs")
+	@Severity(SeverityLevel.BLOCKER)
 	@Test(description = "Verify if Create job API is able to create imwarranty jobs", groups= {"api", "regression","smoke"})
 	public void createJobAPITest() {
 		jobService.createJob(Role.FD, createJobPayload)
