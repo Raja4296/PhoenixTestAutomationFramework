@@ -10,11 +10,12 @@ import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.notNullValue;
 
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.api.constant.Role;
 import com.api.services.DashboardService;
-
+@Listeners(com.listeners.APITestListener.class)
 public class CountAPITest {
 	
 	private DashboardService dashboardService;
