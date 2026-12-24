@@ -22,10 +22,7 @@ public class SpecUtil {
 		.setBaseUri(ConfigManager.getProperty("BASE_URI"))
 		.setContentType(ContentType.JSON)
 		.setAccept(ContentType.JSON)
-		.log(LogDetail.URI)
-		.log(LogDetail.METHOD)
-		.log(LogDetail.HEADERS)
-		.log(LogDetail.BODY)
+		.addFilter(new SensitiveDataFilter())
 		.build();
 		return requestSpec;
 	}
@@ -36,10 +33,7 @@ public class SpecUtil {
 		.setContentType(ContentType.JSON)
 		.setAccept(ContentType.JSON)
 		.addHeader("Authorization", AuthTokenProvider.getToken(role))
-		.log(LogDetail.URI)
-		.log(LogDetail.METHOD)
-		.log(LogDetail.HEADERS)
-		.log(LogDetail.BODY)
+		.addFilter(new SensitiveDataFilter())
 		.build();
 		return requestSpec;
 	}
@@ -51,10 +45,7 @@ public class SpecUtil {
 		.setAccept(ContentType.JSON)
 		.addHeader("Authorization", AuthTokenProvider.getToken(role))
 		.setBody(payload)
-		.log(LogDetail.URI)
-		.log(LogDetail.METHOD)
-		.log(LogDetail.HEADERS)
-		.log(LogDetail.BODY)
+		.addFilter(new SensitiveDataFilter())
 		.build();
 		return requestSpec;
 	}
@@ -68,10 +59,6 @@ public class SpecUtil {
 		.setAccept(ContentType.JSON)
 		.setBody(userCreds)
 		.addFilter(new SensitiveDataFilter())
-		.log(LogDetail.URI)
-		.log(LogDetail.METHOD)
-		.log(LogDetail.HEADERS)
-		.log(LogDetail.BODY)
 		.build();
 		return requestSpec;
 	}
@@ -81,7 +68,6 @@ public class SpecUtil {
 				.expectContentType(ContentType.JSON)
 				.expectStatusCode(200)
 				.expectResponseTime(Matchers.lessThan(1000L))
-				.log(LogDetail.ALL)
 				.build();
 		return responseSpec;
 	}
@@ -91,7 +77,6 @@ public class SpecUtil {
 				.expectContentType(ContentType.JSON)
 				.expectStatusCode(401)
 				.expectResponseTime(Matchers.lessThan(1000L))
-				.log(LogDetail.ALL)
 				.build();
 		return responseSpec;
 	}
@@ -100,7 +85,6 @@ public class SpecUtil {
 		ResponseSpecification responseSpec = new ResponseSpecBuilder()
 				.expectStatusCode(401)
 				.expectResponseTime(Matchers.lessThan(1000L))
-				.log(LogDetail.ALL)
 				.build();
 		return responseSpec;
 	}
