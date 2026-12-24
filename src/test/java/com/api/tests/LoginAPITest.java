@@ -28,7 +28,6 @@ public class LoginAPITest {
 	public void loginAPITest() throws IOException {
 		authService.login(creds)
 		.then()
-		.log().all()
 		.spec(responseSpec_OK())
 		.and()
 		.body("message", equalTo("Success"))

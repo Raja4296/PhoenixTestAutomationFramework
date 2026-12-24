@@ -6,11 +6,13 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import java.io.IOException;
 
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.api.constant.Role;
 import com.api.services.UserService;
 
+@Listeners(com.listeners.APITestListener.class)
 public class UserDetailsAPITest {
 	
 	private UserService userService;
