@@ -12,6 +12,8 @@ import com.api.utils.VaultDBConfig;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
+import io.qameta.allure.Step;
+
 public class DatabaseManager {
 	
 	private static final Logger LOGGER = LogManager.getLogger(DatabaseManager.class);
@@ -32,6 +34,7 @@ public class DatabaseManager {
 	private volatile static HikariDataSource hikariDs;
 	private static Connection conn;
 
+	@Step("Initializing the data base connection pool")
 	private static void initializePool() {
 		if (hikariDs == null) {
 			LOGGER.info("Database connection is not avaialable... Creating HikariDataSource");
@@ -54,6 +57,7 @@ public class DatabaseManager {
 		}
 	}
 
+	@Step("Getting the data base connection")
 	public static Connection getConnection() throws SQLException {
 		if (hikariDs == null) {
 			LOGGER.info("Initializing the Database connection using HikariCP");
@@ -66,6 +70,7 @@ public class DatabaseManager {
 		return conn;
 	}
 	
+	@Step("Loading the DB Secrets ")
 	public static String loadSecret(String key) {
 		String value=null;
 		if(isVaultUp) {

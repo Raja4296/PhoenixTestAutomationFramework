@@ -13,6 +13,8 @@ import org.apache.logging.log4j.Logger;
 import com.database.DatabaseManager;
 import com.dataproviders.api.bean.CreateJobBean;
 
+import io.qameta.allure.Step;
+
 public class CreateJobPayloadDataDao {
 	private static final Logger LOGGER = LogManager.getLogger(CreateJobPayloadDataDao.class);
 	
@@ -63,6 +65,7 @@ public class CreateJobPayloadDataDao {
 		
 	}
 	
+	@Step("Retrieving the create job payload data from the database")
 	public static List<CreateJobBean> getCreateJobpayloadData() {
 		Connection conn = null;
 		Statement statement = null;

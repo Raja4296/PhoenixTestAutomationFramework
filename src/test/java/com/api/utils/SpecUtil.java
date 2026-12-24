@@ -4,11 +4,10 @@ import org.hamcrest.Matchers;
 
 import com.api.constant.Role;
 import com.api.filters.SensitiveDataFilter;
-import com.api.request.model.UserCredentials;
 
+import io.qameta.allure.Step;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
-import io.restassured.filter.log.LogDetail;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
@@ -17,6 +16,7 @@ public class SpecUtil {
 
 	
 	//GET--DEL
+	@Step("Setting up the Base URI, Content type as Application/JSON and Attaching the sensitive data filter")
 	public static RequestSpecification requestSpec() {
 		RequestSpecification requestSpec = new RequestSpecBuilder()
 		.setBaseUri(ConfigManager.getProperty("BASE_URI"))
@@ -27,6 +27,7 @@ public class SpecUtil {
 		return requestSpec;
 	}
 	
+	@Step("Setting up the Base URI, Content type as Application/JSON and Attaching the sensitive data filter")
 	public static RequestSpecification requestSpecWithAuth(Role role) {
 		RequestSpecification requestSpec = new RequestSpecBuilder()
 		.setBaseUri(ConfigManager.getProperty("BASE_URI"))
@@ -38,6 +39,7 @@ public class SpecUtil {
 		return requestSpec;
 	}
 	
+	@Step("Setting up the Base URI, Content type as Application/JSON and Attaching the sensitive data filter for a role")
 	public static RequestSpecification requestSpecWithAuth(Role role,Object payload) {
 		RequestSpecification requestSpec = new RequestSpecBuilder()
 		.setBaseUri(ConfigManager.getProperty("BASE_URI"))
@@ -52,6 +54,7 @@ public class SpecUtil {
 	
 	
 	//POST---PUT---PATCH
+	@Step("Setting up the Base URI, Content type as Application/JSON and Attaching the sensitive data filter for a role and attaching payload")
 	public static RequestSpecification requestSpec(Object userCreds) {
 		RequestSpecification requestSpec = new RequestSpecBuilder()
 		.setBaseUri(ConfigManager.getProperty("BASE_URI"))
@@ -63,6 +66,7 @@ public class SpecUtil {
 		return requestSpec;
 	}
 	
+	@Step("Expecting the response to have content type as Application/JSON, Status 200 and response time less than 1000 ms")
 	public static ResponseSpecification responseSpec_OK() {
 		ResponseSpecification responseSpec = new ResponseSpecBuilder()
 				.expectContentType(ContentType.JSON)
@@ -72,6 +76,7 @@ public class SpecUtil {
 		return responseSpec;
 	}
 	
+	@Step("Expecting the response to have content type as Application/JSON and response time less than 1000 ms and status code")
 	public static ResponseSpecification responseSpec_JSON(int statusCode) {
 		ResponseSpecification responseSpec = new ResponseSpecBuilder()
 				.expectContentType(ContentType.JSON)
@@ -81,6 +86,7 @@ public class SpecUtil {
 		return responseSpec;
 	}
 	
+	@Step("Expecting the response to have content type as Text and response time less than 1000 ms and status code")
 	public static ResponseSpecification responseSpec_TEXT(int statusCode) {
 		ResponseSpecification responseSpec = new ResponseSpecBuilder()
 				.expectStatusCode(401)
