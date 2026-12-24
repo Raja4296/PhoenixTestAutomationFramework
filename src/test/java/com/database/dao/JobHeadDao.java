@@ -12,6 +12,8 @@ import com.database.DatabaseManager;
 import com.database.model.CustomerProductDBModel;
 import com.database.model.JobHeadDBModel;
 
+import io.qameta.allure.Step;
+
 public class JobHeadDao {
 
 	private static final Logger LOGGER = LogManager.getLogger(JobHeadDao.class);
@@ -25,6 +27,7 @@ public class JobHeadDao {
 		
 	}
 	
+	@Step("Retrieving the Job head info for specific customer ID")
 	public static JobHeadDBModel getDataFromJobHead(int tr_customer_id) {
 		JobHeadDBModel jobHeadDBModel = null;
 		Connection conn = null;

@@ -11,6 +11,8 @@ import org.apache.logging.log4j.Logger;
 import com.database.DatabaseManager;
 import com.database.model.MapJobProblemDBModel;
 
+import io.qameta.allure.Step;
+
 public class MapJobProblemDao {
 	
 	private static final Logger LOGGER = LogManager.getLogger(MapJobProblemDao.class);
@@ -23,6 +25,7 @@ public class MapJobProblemDao {
 
 	}
 
+	@Step("Retrieving the problem details info from the database for specific Job head ID")
 	public static MapJobProblemDBModel getProblemDetails(int tr_job_head_id) {
 		Connection conn;
 		MapJobProblemDBModel mapJobProblemDBModel = null;

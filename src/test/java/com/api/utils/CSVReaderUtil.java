@@ -8,10 +8,11 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.dataproviders.api.bean.UserBean;
 import com.opencsv.CSVReader;
 import com.opencsv.bean.CsvToBean;
 import com.opencsv.bean.CsvToBeanBuilder;
+
+import io.qameta.allure.Step;
 
 public class CSVReaderUtil {
 	
@@ -21,6 +22,7 @@ public class CSVReaderUtil {
 		
 	}
 	
+	@Step("Loading the test data from the CSV file")
 	public static <T> Iterator<T> loadCSV(String pathOfCsvFile, Class<T> bean) {
 		LOGGER.info("Loading the CSV file from the path {}", pathOfCsvFile);
 		InputStream is = Thread.currentThread().getContextClassLoader().getResourceAsStream(pathOfCsvFile);

@@ -12,7 +12,16 @@ import org.testng.annotations.Test;
 import com.api.constant.Role;
 import com.api.services.UserService;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
+
 @Listeners(com.listeners.APITestListener.class)
+@Epic("User Management")
+@Feature("User Details")
 public class UserDetailsAPITest {
 	
 	private UserService userService;
@@ -22,6 +31,9 @@ public class UserDetailsAPITest {
 		userService= new UserService();
 	}
 
+	@Story("User Details should be shown")
+	@Description("Verify if the userdetails API response is shown correctly")
+	@Severity(SeverityLevel.CRITICAL)
 	@Test(description = "Verify if the userdetails API response is shown correctly", groups = {"api","regression","smoke"})
 	public void UserDetailAPITest() throws IOException {
 		userService.userDetails(Role.FD)

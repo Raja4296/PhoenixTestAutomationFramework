@@ -16,6 +16,8 @@ import com.api.request.model.CustomerProduct;
 import com.api.request.model.Problems;
 import com.github.javafaker.Faker;
 
+import io.qameta.allure.Step;
+
 public class FakerDataGenerator {
 
 	private static Faker faker = new Faker(new Locale("en-IND"));
@@ -35,6 +37,7 @@ public class FakerDataGenerator {
 		
 	}
 	
+	@Step("Generating fake create Job data")
 	public static CreateJobPayload generateFakeCreateJobData() {
 		LOGGER.info("Generating fake payload for create job");
 		Customer customer =  generateFakeCustomerData();
@@ -46,6 +49,7 @@ public class FakerDataGenerator {
 		return createJobPayload;
 	}
 	
+	@Step("Generating fake create Job data with the count")
 	public static Iterator<CreateJobPayload> generateFakeCreateJobData(int count) {
 		LOGGER.info("Generating fake {} payload for create job", count);
 		List<CreateJobPayload> createJobPayloadList = new ArrayList<CreateJobPayload>();
@@ -60,6 +64,7 @@ public class FakerDataGenerator {
 		return createJobPayloadList.iterator();
 	}
 
+	@Step("Generating fake problems list")
 	private static List<Problems> generateFakeProblemsData() {
 		LOGGER.info("Generating fake payload for ProblemsData");
 		int randomCount = RANDOM.nextInt(3)+1;
@@ -77,6 +82,7 @@ public class FakerDataGenerator {
 		return problemList;
 	}
 
+	@Step("Generating fake customer product data")
 	private static CustomerProduct generateFakeCustomerProductData() {
 		LOGGER.info("Generating fake payload for Customer product data");
 		String dop = DateTimeUtil.getTimeWithDaysAgo(10);
@@ -87,7 +93,8 @@ public class FakerDataGenerator {
 				MST_MODEL_ID);
 		return customerProduct;
 	}
-
+	
+	@Step("Generating fake customer address data")
 	private static CustomerAddress generateFakeCustomerAddressData() {
 		LOGGER.info("Generating fake payload for Customer address data");
 		String flat_number = faker.numerify("P.No.###");
@@ -104,6 +111,7 @@ public class FakerDataGenerator {
 		return customerAddress;
 	}
 
+	@Step("Generating fake customer data")
 	private static Customer generateFakeCustomerData() {
 		LOGGER.info("Generating fake payload for Customer data");
 		String first_name=faker.name().firstName();

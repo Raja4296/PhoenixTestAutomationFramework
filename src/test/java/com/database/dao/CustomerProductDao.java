@@ -11,6 +11,8 @@ import org.apache.logging.log4j.Logger;
 import com.database.DatabaseManager;
 import com.database.model.CustomerProductDBModel;
 
+import io.qameta.allure.Step;
+
 public class CustomerProductDao {
 
 	private static final Logger LOGGER = LogManager.getLogger(CustomerAddressDao.class);
@@ -23,6 +25,7 @@ public class CustomerProductDao {
 		
 	}
 	
+	@Step("Retrieving the customer product information data from the database for specific product ID")
 	public static CustomerProductDBModel getProductInfo(int cusProductId) {
 		Connection conn;
 		CustomerProductDBModel customerProductDBModel = null ;

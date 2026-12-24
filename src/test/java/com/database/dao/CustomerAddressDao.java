@@ -11,6 +11,8 @@ import org.apache.logging.log4j.Logger;
 import com.database.DatabaseManager;
 import com.database.model.CustomerAddressDBModel;
 
+import io.qameta.allure.Step;
+
 public class CustomerAddressDao {
 	
 	private static final Logger LOGGER = LogManager.getLogger(CustomerAddressDao.class);
@@ -31,6 +33,7 @@ public class CustomerAddressDao {
 
 	}
 
+	@Step("Retrieving the customer address data from the database for specific customer address ID")
 	public static CustomerAddressDBModel getCustomerAddressData(int customerAddressId) {
 		CustomerAddressDBModel customerAddressModel = null;
 		Connection conn = null;
